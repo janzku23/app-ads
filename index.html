@@ -1,341 +1,392 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gona – Sovellukset</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Gona – Sovelluksia opiskeluun ja vapaa-aikaan</title>
+  <meta name="description" content="Tutustu GonaLääkikseen, ValintaGuruun, GonaJahtiin ja GonaSipiin. Sovelluksia tavoitteelliseen opiskeluun, metsäpäiviin ja yhteisiin peli-iltoihin.">
+  <meta property="og:title" content="Gona – Löydä oma juttusi">
+  <meta property="og:description" content="Opiskele, löydä ja pidä hauskaa. Tutustu Gona-sovelluksiin ja ValintaGuruun.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:url" content="https://janzku23.github.io/app-ads/">
+  <meta property="og:image" content="https://janzku23.github.io/app-ads/assets/laakis-icon.jpg">
+  <link rel="canonical" href="https://janzku23.github.io/app-ads/">
+  <link rel="icon" type="image/png" href="paalogo.png">
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", sans-serif;
-      color: white;
-      text-align: center;
-      background: linear-gradient(135deg, #2c3e50, #3498db);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 5px;
-      box-sizing: border-box;
+    :root {
+      --paper: #f8f9f5;
+      --ink: #192b2d;
+      --muted: #536567;
+      --line: #dce3dd;
+      --blue: #215cc5;
+      --green: #245c4b;
+      --radius: 24px;
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
     }
-
-    .logo {
-      width: 120px;
-      height: auto;
-      margin-bottom: 1px;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, p, figure { margin: 0; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: fixed; z-index: 10; top: 12px; left: 12px; padding: 14px 20px; background: white; transform: translateY(-160%); }
+    .skip:focus { transform: translateY(0); }
+    .header { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+    .brand-mark { width: 46px; height: 46px; overflow: hidden; }
+    .brand-mark img { width: 46px; height: 46px; transform: scale(1.45); }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; }
+    .nav a { padding-block: 12px; text-decoration: none; }
+    .nav a:hover { color: var(--blue); }
+    .nav .contact-link { padding: 11px 18px; border: 1px solid #becdc5; border-radius: 8px; }
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 48px; padding-block: 74px 64px; }
+    .eyebrow { font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+    h1 { margin-top: 21px; font-size: clamp(50px, 6.7vw, 82px); line-height: 1.04; letter-spacing: -.065em; font-weight: 750; }
+    h1 span { display: block; }
+    h1 .blue { color: var(--blue); }
+    .hero-text { margin-top: 25px; max-width: 445px; font-size: 18px; line-height: 1.75; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; border: 1px solid transparent; border-radius: 9px; padding: 13px 19px; font-size: 14px; line-height: 1.4; font-weight: 700; text-decoration: none; transition: background-color .18s, border-color .18s, transform .18s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--ink); color: white; }
+    .primary:hover { background: #304a4d; }
+    .secondary { border-color: #bac9c6; background: transparent; }
+    .secondary:hover { background: #fff; border-color: var(--ink); }
+    .text-link { display: inline-flex; align-items: center; gap: 12px; padding-block: 12px; font-size: 14px; font-weight: 650; text-decoration-thickness: 1px; }
+    .hero-art { position: relative; height: 518px; border-radius: 120px 24px 24px 24px; background: #e2eeeb; overflow: hidden; }
+    .hero-art::before { content: ""; position: absolute; width: 290px; height: 290px; right: -65px; top: -70px; border-radius: 50%; background: #d5e6fc; }
+    .hero-art::after { content: ""; position: absolute; width: 122px; height: 122px; left: -36px; bottom: 32px; border-radius: 50%; border: 28px solid #c9d9a2; }
+    .preview { position: absolute; z-index: 1; width: 183px; border: 5px solid white; border-radius: 17px; box-shadow: 0 18px 35px #192b2d1f; overflow: hidden; }
+    .preview img { width: 100%; aspect-ratio: 221 / 480; object-fit: contain; }
+    .preview-laakis { left: 43px; top: 58px; transform: rotate(-9deg); }
+    .preview-guru { right: 34px; top: 45px; transform: rotate(8deg); }
+    .art-caption { position: absolute; z-index: 2; bottom: 25px; right: 25px; left: 25px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 650; }
+    .art-caption .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; flex: none; }
+    .art-caption span:first-child { display: inline-flex; align-items: center; gap: 9px; }
+    .intro-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 27px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .intro-line p { font-size: 14px; font-weight: 650; }
+    .intro-line span { color: #768881; margin-right: 12px; font-size: 11px; font-weight: 500; }
+    .section { padding-top: 78px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
+    h2 { margin-top: 13px; font-size: clamp(30px, 4vw, 44px); line-height: 1.14; letter-spacing: -.045em; font-weight: 720; }
+    .section-lead { max-width: 345px; font-size: 15px; line-height: 1.75; color: var(--muted); }
+    .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .app { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: white; display: flex; flex-direction: column; scroll-margin-top: 24px; }
+    .app-laakis { background: #edf4ff; border-color: #dae5f6; }
+    .app-guru { background: #f0efff; border-color: #e1dff6; }
+    .app-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .app-icon { width: 65px; height: 65px; border-radius: 16px; box-shadow: 0 5px 12px #192b2d10; }
+    .app-type { font-size: 10px; line-height: 1.6; font-weight: 750; letter-spacing: .1em; color: var(--muted); text-align: right; text-transform: uppercase; }
+    h3 { font-size: 27px; letter-spacing: -.035em; line-height: 1.2; }
+    .app-tagline { margin-top: 9px; font-size: 18px; font-weight: 650; line-height: 1.5; }
+    .app-description { margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .features { margin: 22px 0 26px; padding: 0; list-style: none; font-size: 14px; line-height: 1.65; }
+    .features li { position: relative; padding-left: 21px; margin-top: 9px; }
+    .features li::before { position: absolute; left: 0; content: "✓"; color: var(--green); font-size: 13px; font-weight: 700; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 2px; }
+    .downloads .button { gap: 13px; font-size: 13px; min-height: 46px; padding: 12px 16px; }
+    .app-note { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .former-name { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .guru-banner { margin-top: 24px; padding: 36px; border-radius: var(--radius); background: #e7edd7; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+    .guru-banner h3 { margin-top: 12px; font-size: 26px; }
+    .guru-banner p:last-child { margin-top: 13px; max-width: 630px; color: #465a46; font-size: 15px; line-height: 1.8; }
+    .guru-banner .actions { margin: 0; flex-direction: column; align-items: stretch; gap: 1px; }
+    .guru-banner .text-link { justify-content: center; font-size: 12px; }
+    .gallery-shell { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: #eef1ed; }
+    .gallery-tabs { display: flex; gap: 6px; width: fit-content; max-width: 100%; padding: 5px; border: 1px solid #d9e0d9; border-radius: 11px; background: #e3e9e3; margin-bottom: 29px; flex-wrap: wrap; }
+    .gallery-tabs button { border: 0; background: transparent; padding: 12px 19px; min-height: 44px; border-radius: 7px; font-size: 13px; line-height: 1.4; font-weight: 650; color: var(--muted); cursor: pointer; }
+    .gallery-tabs button[aria-selected="true"] { background: white; color: var(--ink); box-shadow: 0 2px 5px #192b2d0a; }
+    .gallery-tabs button:hover { color: var(--blue); }
+    .panel + .panel { margin-top: 36px; }
+    .js .panel { margin-top: 0; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 23px; }
+    .panel-heading h3 { font-size: 18px; letter-spacing: -.02em; }
+    .panel-heading p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .screenshots { display: grid; grid-template-columns: repeat(3, minmax(0, 221px)); justify-content: center; gap: 32px; }
+    .screenshots img { width: 100%; aspect-ratio: 221 / 480; object-fit: contain; border-radius: 11px; box-shadow: 0 8px 22px #192b2d0f; background: #f8f7f1; }
+    .screenshots figcaption { padding-top: 13px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .gallery-footnote { margin-top: 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .feedback { margin-block: 78px 56px; padding: 44px; border-radius: var(--radius); background: var(--ink); color: #fff; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
+    .feedback .eyebrow { color: #bbd6c7; }
+    .feedback h2 { max-width: 550px; font-size: clamp(27px, 3.5vw, 35px); }
+    .feedback p:not(.eyebrow) { margin-top: 17px; max-width: 520px; color: #c9d5d3; font-size: 15px; line-height: 1.8; }
+    .feedback .actions { margin: 0; flex-direction: column; align-items: stretch; gap: 5px; }
+    .feedback .button { background: #dbecc1; color: var(--ink); }
+    .feedback .text-link { color: #dae5df; justify-content: center; font-size: 13px; }
+    .footer { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-block: 28px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .footer strong { color: var(--ink); font-weight: 750; margin-right: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer a { padding-block: 7px; }
+    @media (max-width: 1050px) {
+      .hero { gap: 30px; }
+      .hero-art { height: 480px; }
+      .preview { width: 160px; }
+      .preview-laakis { left: 22px; top: 62px; }
+      .preview-guru { right: 22px; top: 44px; }
+      .art-caption { font-size: 11px; }
+      .app { padding: 26px; }
     }
-
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5em;
+    @media (max-width: 760px) {
+      .wrap { width: min(580px, calc(100% - 40px)); }
+      .header { min-height: 82px; gap: 14px; }
+      .brand { gap: 8px; font-size: 25px; }
+      .brand-mark, .brand-mark img { width: 37px; height: 37px; }
+      .nav { gap: 19px; font-size: 12px; }
+      .nav .guru-nav { display: none; }
+      .nav .contact-link { padding: 10px 12px; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 46px 36px; }
+      h1 { font-size: clamp(52px, 10.5vw, 72px); margin-top: 18px; }
+      .hero-text { max-width: 480px; font-size: 16px; margin-top: 23px; }
+      .hero-art { height: 475px; max-width: 500px; width: 100%; margin-inline: auto; border-top-left-radius: 85px; }
+      .preview { width: 172px; }
+      .preview-laakis { left: max(28px, calc(50% - 172px)); top: 50px; }
+      .preview-guru { right: max(25px, calc(50% - 173px)); top: 29px; }
+      .intro-line { gap: 10px; padding-block: 23px; }
+      .intro-line p { font-size: 12px; }
+      .intro-line span { display: block; margin: 0 0 7px; }
+      .section { padding-top: 55px; }
+      .section-heading { display: block; }
+      .section-lead { margin-top: 18px; max-width: 460px; }
+      .app-grid { grid-template-columns: 1fr; gap: 18px; }
+      .app { padding: 26px; }
+      .app-top { margin-bottom: 24px; }
+      .guru-banner { grid-template-columns: 1fr; gap: 23px; padding: 27px; }
+      .guru-banner .actions { align-items: flex-start; }
+      .guru-banner .text-link { justify-content: flex-start; }
+      .gallery-shell { padding: 22px 18px; }
+      .gallery-tabs { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      .gallery-tabs button { padding-inline: 10px; }
+      .panel-heading { display: block; }
+      .panel-heading p { margin-top: 8px; }
+      .screenshots { display: flex; justify-content: flex-start; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 3px 15px; scrollbar-width: thin; scrollbar-color: #8ba396 #e3e9e3; }
+      .screenshots figure { flex: 0 0 195px; scroll-snap-align: start; }
+      .feedback { margin-block: 55px 35px; padding: 30px 25px; grid-template-columns: 1fr; gap: 26px; }
+      .feedback .actions { align-items: flex-start; }
+      .feedback .text-link { justify-content: flex-start; }
+      .footer { align-items: flex-start; gap: 12px; }
+      .footer-links { gap: 22px; }
     }
-
-    p {
-      font-size: 1.2rem;
-      margin-bottom: 0.5em;
-      max-width: 600px;
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { gap: 12px; }
+      .nav .contact-link { border: 0; padding-inline: 0; }
+      .hero-art { height: 430px; }
+      .preview { width: 144px; }
+      .preview-laakis { left: 22px; top: 53px; }
+      .preview-guru { right: 22px; top: 40px; }
+      .art-caption { left: 18px; right: 18px; gap: 8px; font-size: 10px; }
+      .app { padding: 22px; }
+      .downloads .button { padding-inline: 13px; gap: 10px; }
     }
-
-    .toggle-container {
-      display: flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 25px;
-      padding: 5px;
-      margin: 20px 0;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-    }
-
-    .toggle-button {
-      flex: 1;
-      background: transparent;
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    .toggle-button.active {
-      background-color: #ffffff;
-      color: #2c3e50;
-    }
-
-    .slideshow {
-      margin-top: 10px;
-      width: 400px;
-      height: 750px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      position: relative;
-    }
-
-    .slideshow img {
-      width: 100%;
-      height: 110%;
-      object-fit: cover;
-      position: absolute;
-      top: 0;
-      left: 0;
-      opacity: 0;
-      transition: opacity 1s ease;
-    }
-
-    .slideshow img.visible {
-      opacity: 1;
-    }
-
-    .button {
-      display: inline-block;
-      background-color: #ffffff;
-      color: #2c3e50;
-      padding: 12px 20px;
-      margin: 10px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      cursor: pointer;
-    }
-
-    .button:hover {
-      background-color: #f0f0f0;
-      transform: scale(1.05);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-    }
-
-    .button[disabled],
-    .disabled {
-      opacity: 0.55;
-      pointer-events: none;
-      cursor: not-allowed;
-    }
-
-    .android-card {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.12);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      max-width: 720px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .step {
-      background: rgba(255,255,255,0.16);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .step h3 {
-      margin: 0 0 6px 0;
-    }
-
-    footer {
-      margin-top: 20px;
-      font-size: 0.9rem;
-      padding: 15px;
-    }
-
-    footer a {
-      color: rgba(255,255,255,0.9);
-      text-decoration: underline;
-      background: rgba(0, 0, 0, 0.2);
-      padding: 4px 8px;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 480px) {
-      h1 { font-size: 2rem; }
-      p  { font-size: 1rem; }
-      .slideshow {
-        width: 95%;
-        height: 750px;
-      }
-      .steps { gap: 8px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .button:hover { transform: none; }
     }
   </style>
 </head>
-<body>
+<body id="alku">
+  <a class="skip" href="#sisalto">Siirry sisältöön</a>
+  <header class="header wrap">
+    <a class="brand" href="#alku" aria-label="Gona – sivun alkuun">
+      <span class="brand-mark"><img src="paalogo.png" alt="" width="46" height="46"></span>
+      <span>Gona<span aria-hidden="true" style="color:var(--blue)">.</span></span>
+    </a>
+    <nav class="nav" aria-label="Päävalikko">
+      <a href="#sovellukset">Sovellukset</a>
+      <a class="guru-nav" href="#valintaguru">ValintaGuru</a>
+      <a class="contact-link" href="#palaute">Palaute <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-  <img src="paalogo.png" alt="Gona logo" class="logo" />
-
-  <h1>📱 Gona-sovellukset</h1>
-  <p>Tervetuloa GonaJahti ja GonaLääkis -sovellusten viralliselle sivulle. Tutustu ja lataa sovellukset appstoresta alta.</p>
-
-  <!-- ✅ ANDROID BETA: liittyminen + lataus -->
-  <div class="android-card" role="region" aria-labelledby="androidTitle">
-    <h2 id="androidTitle">🤖 Android (beta) — Liity ja asenna</h2>
-    <p style="margin-top:0.25rem">
-      Asennus Androidille tapahtuu kahdessa vaiheessa: ensin liityt testiryhmään (Google Groups), sitten voit avata Play-kaupan tai käyttää web-testauslinkkiä.
-    </p>
-
-    <div class="steps" aria-live="polite">
-      <div class="step">
-        <h3>1) Liity testiryhmään</h3>
-        <a
-          class="button"
-          id="btnGroups"
-          href="https://groups.google.com/g/gona-test"
-          target="_blank"
-          rel="noopener"
-          aria-label="Avaa Google Groups -ryhmä"
-        >👥 Liity Google Groups -ryhmään</a>
-
-        <button class="button" id="btnJoined" aria-label="Vahvista liittyminen">
-          ✅ Olen liittynyt
-        </button>
+  <main id="sisalto" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Sovelluksia omanlaiseen arkeen</p>
+        <h1 id="hero-title"><span>Opiskele.</span><span>Löydä.</span><span class="blue">Pidä hauskaa.</span></h1>
+        <p class="hero-text">Kohti opiskelupaikkaa, metsän rauhaan tai yhteiseen peli-iltaan. Tutustu Gona-sovelluksiin ja ValintaGuruun – löydä oma juttusi.</p>
+        <div class="actions">
+          <a class="button primary" href="#sovellukset">Tutustu sovelluksiin <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#esittelykuvat">Katso kuvat <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <figure class="hero-art" aria-label="GonaLääkiksen ja ValintaGurun esittelykuvat">
+        <div class="preview preview-laakis"><img src="assets/laakis-1.jpg" alt="GonaLääkis: biologian, kemian ja fysiikan harjoitukset ja teoriat" width="221" height="480" fetchpriority="high"></div>
+        <div class="preview preview-guru"><img src="assets/guru-1.jpg" alt="ValintaGuru: oma suunta, oma tahti – valintakoe G ja oikeustiede" width="221" height="480"></div>
+        <figcaption class="art-caption"><span><span class="dot" aria-hidden="true"></span>Oppiminen kulkee mukana.</span><span>GonaLääkis &amp; ValintaGuru</span></figcaption>
+      </figure>
+    </section>
 
-      <div class="step">
-        <h3>2) Lataa ja testaa</h3>
-        <a
-          class="button disabled"
-          id="btnStore"
-          href="https://play.google.com/store/apps/details?id=com.anonymous.gonalaakis"
-          target="_blank"
-          rel="noopener"
-          aria-label="Avaa Play-kauppa"
-        >🛍️ Avaa Play-kauppa</a>
-
-        <a
-          class="button disabled"
-          id="btnWeb"
-          href="https://play.google.com/apps/testing/com.anonymous.gonalaakis"
-          target="_blank"
-          rel="noopener"
-          aria-label="Avaa web-testaus"
-        >🌐 Web lataus</a>
-
-        <p id="storeHint" style="margin:8px 0 0; opacity:0.9;">
-          Linkit aktivoituvat, kun vahvistat liittyneesi. Jos Play-kauppa näyttää “Ei käytettävissä”, odota hetki ja avaa linkki uudelleen.
-        </p>
-      </div>
+    <div class="intro-line" aria-label="Sovellusten aihepiirit">
+      <p><span>01</span>Tavoitteelliseen opiskeluun</p>
+      <p><span>02</span>Metsäpäivien tueksi</p>
+      <p><span>03</span>Yhteisiin peli-iltoihin</p>
     </div>
-  </div>
-  <!-- /ANDROID BETA -->
 
-  <p style="margin-top:18px;">Jätä anonyymi kysymys tai palautetta klikkaamalla alta:</p>
-  <a class="button" href="https://ngl.link/gonakoodaa" target="_blank" rel="noopener">💬 Lähetä kysymys tai palaute 💬</a>
+    <section class="section" id="sovellukset" aria-labelledby="apps-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Löydä oma suosikkisi</p><h2 id="apps-title">Neljä tapaa ottaa<br>enemmän irti arjesta.</h2></div>
+        <p class="section-lead">Jokaisella sovelluksella on oma tehtävänsä. Valitse omasi ja tutustu siihen sovelluskaupassa.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app app-laakis" aria-labelledby="laakis-title">
+          <div class="app-top"><img class="app-icon" src="assets/laakis-icon.jpg" alt="" width="65" height="65" loading="lazy"><p class="app-type">Opiskelu<br>iOS &amp; Android</p></div>
+          <h3 id="laakis-title">GonaLääkis</h3>
+          <p class="app-tagline">Kohti lääkistä, aihe kerrallaan.</p>
+          <p class="app-description">Kertaa biologiaa, kemiaa ja fysiikkaa lääketieteellisen valintakoetta ja ylioppilaskirjoituksia varten. Yhdistä teoria ja harjoittelu omaan opiskelurytmiisi.</p>
+          <ul class="features"><li>Teoriaa, monivalintoja, väittämiä ja kääntökortteja</li><li>Äänikirjoja ja opetusvideoita kertaamisen tueksi</li><li>Oman opiskelun ja edistymisen seuranta</li></ul>
+          <div class="downloads">
+            <a class="button primary" href="https://apps.apple.com/fi/app/gonal%C3%A4%C3%A4kis/id6745609446?l=fi" target="_blank" rel="noopener noreferrer" aria-label="GonaLääkis App Storessa (uusi välilehti)">App Store <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.anonymous.gonalaakis&amp;hl=fi" target="_blank" rel="noopener noreferrer" aria-label="GonaLääkis Google Playssa (uusi välilehti)">Google Play <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="app-note">Harjoittele myös ilman verkkoyhteyttä. Äänet ja videot voivat edellyttää yhteyttä tai lataamista.</p>
+        </article>
 
-  <a class="button" href="https://apps.apple.com/fi/app/gonajahti/id6745255507?l=fi" target="_blank" rel="noopener">🫎 Lataa GonaJahti 🫎</a>
-  <a class="button" href="https://apps.apple.com/fi/app/gonal%C3%A4%C3%A4kis/id6745609446?l=fi" target="_blank" rel="noopener">📘 Lataa GonaLääkis 📘</a>
-  <a class="button" href="https://apps.apple.com/fi/app/gonah%C3%B6mpsy/id6746981698?l=fi" target="_blank" rel="noopener">🍺 Lataa GonaHömpsy 🍺</a>
+        <article class="app app-guru" id="valintaguru" aria-labelledby="guru-title">
+          <div class="app-top"><img class="app-icon" src="assets/guru-icon.jpg" alt="" width="65" height="65" loading="lazy"><p class="app-type">Opiskelu<br>Verkko, iOS &amp; Android</p></div>
+          <h3 id="guru-title">ValintaGuru</h3>
+          <p class="app-tagline">Oma suunta. Oma tahti.</p>
+          <p class="app-description">Valmistaudu valintakoe G:hen ja oikeustieteen eriytyvään osioon. Harjoittele päättelyä, tekstianalyysiä ja ajankäyttöä sekä jatka opiskelua puhelimella.</p>
+          <ul class="features"><li>Teoria, harjoitukset ja omat kurssit samalla alustalla</li><li>Maksuttomia harjoituksia ja Gurujahti-peli</li><li>Työkaluja opiskelun suunnitteluun ja seurantaan</li></ul>
+          <div class="downloads">
+            <a class="button primary" href="https://apps.apple.com/fi/app/valintaguru/id6756317593?l=fi" target="_blank" rel="noopener noreferrer" aria-label="ValintaGuru App Storessa (uusi välilehti)">App Store <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://play.google.com/store/apps/details?id=fi.gona.valintaguru&amp;hl=fi" target="_blank" rel="noopener noreferrer" aria-label="ValintaGuru Google Playssa (uusi välilehti)">Google Play <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="app-note">Tutustu maksuttomaan sisältöön tai valitse tavoitteeseesi sopiva maksullinen valmennuskurssi.</p>
+        </article>
 
-  <div class="toggle-container">
-    <button id="btnLaakis" class="toggle-button active" onclick="setSlideshow('laakis')">GonaLääkis</button>
-    <button id="btnJahti" class="toggle-button" onclick="setSlideshow('jahti')">GonaJahti</button>
-    <button id="btnHömpsy" class="toggle-button" onclick="setSlideshow('hömpsy')">GonaHömpsy</button>
-  </div>
+        <article class="app" aria-labelledby="jahti-title">
+          <div class="app-top"><img class="app-icon" src="assets/jahti-icon.jpg" alt="" width="65" height="65" loading="lazy"><p class="app-type">Metsästys<br>iOS</p></div>
+          <h3 id="jahti-title">GonaJahti</h3>
+          <p class="app-tagline">Metsäpäivät talteen.</p>
+          <p class="app-description">Pidä reitit, saaliskirjaukset ja metsästysmuistot mukana taskussa. GonaJahti auttaa niin metsässä kuin metsästäjätutkintoon valmistautuessa.</p>
+          <ul class="features"><li>GPS-reitit ja karttanäkymät</li><li>Saaliskirjaukset, historia ja tilastot</li><li>Harjoittelua metsästäjätutkintoon</li></ul>
+          <div class="downloads"><a class="button primary" href="https://apps.apple.com/fi/app/gonajahti/id6745255507?l=fi" target="_blank" rel="noopener noreferrer" aria-label="GonaJahti App Storessa (uusi välilehti)">App Store <span aria-hidden="true">↗</span></a></div>
+        </article>
 
-  <div class="slideshow">
-    <img id="img1" src="1.png" class="visible" alt="Esittelykuva">
-    <img id="img2" src="1.png" alt="Esittelykuva">
-  </div>
+        <article class="app" aria-labelledby="sip-title">
+          <div class="app-top"><img class="app-icon" src="assets/sip-icon.jpg" alt="" width="65" height="65" loading="lazy"><p class="app-type">Seurapelit<br>iOS</p></div>
+          <h3 id="sip-title">GonaSip<span class="former-name">Aiemmin GonaHömpsy</span></h3>
+          <p class="app-tagline">Yhteinen ilta, uusi kierros.</p>
+          <p class="app-description">Visailuja, haasteita ja totuus vai tehtävä -kierroksia yhteisiin iltoihin. Valitse porukalle sopiva pelitapa ja tee korttipakasta oman näköisesi.</p>
+          <ul class="features"><li>Useita pelimuotoja erilaisille porukoille</li><li>Oma korttipakka ja muokattavat säännöt</li><li>Pelaa myös ilman verkkoyhteyttä</li></ul>
+          <div class="downloads"><a class="button primary" href="https://apps.apple.com/fi/app/gonasip/id6746981698?l=fi" target="_blank" rel="noopener noreferrer" aria-label="GonaSip App Storessa (uusi välilehti)">App Store <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
 
-  <footer>
-    <a href="app-ads.txt">Näytä app-ads.txt</a>
+      <aside class="guru-banner" aria-labelledby="courses-title">
+        <div><p class="eyebrow">ValintaGuru verkossa</p><h3 id="courses-title">Seuraava askel kohti opiskelupaikkaa.</h3><p>Haluatko syventyä valintakoe G:n taitoihin tai oikeustieteen ennakkomateriaaliin? Tutustu ValintaGurun kurssialustaan, kokeile maksutonta kurssia ja löydä omaan tavoitteeseesi sopiva valmennus.</p></div>
+        <div class="actions"><a class="button primary" href="https://www.valintaguru.fi/" target="_blank" rel="noopener noreferrer">Tutustu ValintaGuruun <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.valintaguru.fi/kurssi/ilmais-kurssi" target="_blank" rel="noopener noreferrer">Tutustu maksuttomaan kurssiin <span aria-hidden="true">↗</span></a></div>
+      </aside>
+    </section>
+
+    <section class="section" id="esittelykuvat" aria-labelledby="gallery-title">
+      <div class="section-heading"><div><p class="eyebrow">Kurkista sovelluksiin</p><h2 id="gallery-title">Tältä ne näyttävät.</h2></div><p class="section-lead">Valitse sovellus ja selaa sen esittelykuvia omassa tahdissasi.</p></div>
+      <div class="gallery-shell">
+        <div class="gallery-tabs" role="tablist" aria-label="Valitse esittelykuvien sovellus" hidden>
+          <button type="button" id="tab-laakis" role="tab" aria-selected="true" aria-controls="panel-laakis" data-app="laakis">GonaLääkis</button>
+          <button type="button" id="tab-guru" role="tab" aria-selected="false" aria-controls="panel-guru" tabindex="-1" data-app="guru">ValintaGuru</button>
+          <button type="button" id="tab-jahti" role="tab" aria-selected="false" aria-controls="panel-jahti" tabindex="-1" data-app="jahti">GonaJahti</button>
+          <button type="button" id="tab-sip" role="tab" aria-selected="false" aria-controls="panel-sip" tabindex="-1" data-app="sip">GonaSip</button>
+        </div>
+        <div class="panel" id="panel-laakis" aria-labelledby="gallery-laakis-title">
+          <div class="panel-heading"><h3 id="gallery-laakis-title">GonaLääkis</h3><p>Biologia, kemia ja fysiikka mukana arjessa.</p></div>
+          <div class="screenshots" tabindex="0" role="region" aria-label="GonaLääkiksen kolme esittelykuvaa, selaa sivusuunnassa">
+            <figure><img src="assets/laakis-1.jpg" alt="GonaLääkiksen valmennusnäkymä, jossa teoria ja harjoitukset löytyvät oppiaineittain" width="221" height="480" loading="lazy"><figcaption>Teoria ja harjoitukset</figcaption></figure>
+            <figure><img src="assets/laakis-2.jpg" alt="GonaLääkiksen harjoitusvalikko: monivalinnat, kääntökortit, väittämät ja laskuharjoitukset" width="221" height="480" loading="lazy"><figcaption>Harjoittele eri tehtävätyypeillä</figcaption></figure>
+            <figure><img src="assets/laakis-3.jpg" alt="GonaLääkiksen biologian ja kemian teoriakappaleiden esittely" width="221" height="480" loading="lazy"><figcaption>Syvenny luonnontieteiden teoriaan</figcaption></figure>
+          </div>
+        </div>
+        <div class="panel" id="panel-guru" aria-labelledby="gallery-guru-title">
+          <div class="panel-heading"><h3 id="gallery-guru-title">ValintaGuru</h3><p>Oma suunta. Oma tahti. Työkalut yhdessä paikassa.</p></div>
+          <div class="screenshots" tabindex="0" role="region" aria-label="ValintaGurun kolme esittelykuvaa, selaa sivusuunnassa">
+            <figure><img src="assets/guru-1.jpg" alt="ValintaGurun etusivun ja valmennuskurssien esittely" width="221" height="480" loading="lazy"><figcaption>Jatka oppimista</figcaption></figure>
+            <figure><img src="assets/guru-2.jpg" alt="ValintaGurun Gurujahti-pelin esittely" width="221" height="480" loading="lazy"><figcaption>Harjoittele Gurujahtia pelaten</figcaption></figure>
+            <figure><img src="assets/guru-3.jpg" alt="ValintaGurun opiskeluajastimen esittely" width="221" height="480" loading="lazy"><figcaption>Keskity yksi hetki kerrallaan</figcaption></figure>
+          </div>
+        </div>
+        <div class="panel" id="panel-jahti" aria-labelledby="gallery-jahti-title">
+          <div class="panel-heading"><h3 id="gallery-jahti-title">GonaJahti</h3><p>Reitit, kirjaukset ja metsästäjätutkinto samassa sovelluksessa.</p></div>
+          <div class="screenshots" tabindex="0" role="region" aria-label="GonaJahdin kolme esittelykuvaa, selaa sivusuunnassa">
+            <figure><img src="assets/jahti-1.jpg" alt="GonaJahdin karttojen ja metsästyshistorian esittely" width="221" height="480" loading="lazy"><figcaption>Ota metsäpäivä talteen</figcaption></figure>
+            <figure><img src="assets/jahti-2.jpg" alt="GonaJahdin päävalikko, josta löytyvät muun muassa metsästys, historia, tilastot ja tutkintoapuri" width="221" height="480" loading="lazy"><figcaption>Työkalut samassa paikassa</figcaption></figure>
+            <figure><img src="assets/jahti-3.jpg" alt="GonaJahdin kartan, yksittäisen metsästyspäivän ja tilastojen esittely" width="221" height="480" loading="lazy"><figcaption>Seuraa reittejä ja saaliita</figcaption></figure>
+          </div>
+        </div>
+        <div class="panel" id="panel-sip" aria-labelledby="gallery-sip-title">
+          <div class="panel-heading"><h3 id="gallery-sip-title">GonaSip</h3><p>Pelit ja omat säännöt yhteiseen iltaan.</p></div>
+          <div class="screenshots" tabindex="0" role="region" aria-label="GonaSipin kolme esittelykuvaa, selaa sivusuunnassa">
+            <figure><img src="assets/sip-1.jpg" alt="GonaSip-seurapelin esittelykuva" width="221" height="480" loading="lazy"><figcaption>Valitse porukan pelitapa</figcaption></figure>
+            <figure><img src="assets/sip-2.jpg" alt="GonaSipin Kuka todennäköisimmin -pelinäkymä" width="221" height="480" loading="lazy"><figcaption>Kuka todennäköisimmin?</figcaption></figure>
+            <figure><img src="assets/sip-3.jpg" alt="GonaSipin Totuus vai tehtävä -pelinäkymä" width="221" height="480" loading="lazy"><figcaption>Totuus vai tehtävä?</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <p class="gallery-footnote">Kuvat ovat sovellusten App Store -esittelyistä. Näkymät ja ominaisuudet voivat vaihdella version ja laitteen mukaan. Puhelimella voit selata kuvia sivusuunnassa.</p>
+    </section>
+
+    <section class="feedback" id="palaute" aria-labelledby="feedback-title">
+      <div><p class="eyebrow">Kehitetään yhdessä</p><h2 id="feedback-title">Idea, kysymys<br>tai palaute mielessä?</h2><p>Kerro, mikä toimii ja mitä toivoisit seuraavaksi. Voit jättää palautteen NGL:ssä tai ottaa yhteyttä sähköpostilla.</p></div>
+      <div class="actions"><a class="button" href="https://ngl.link/gonakoodaa" target="_blank" rel="noopener noreferrer">Jätä palaute NGL:ssä <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:jani.tuomaala@hotmail.com">Lähetä sähköpostia <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p><strong>Gona.</strong> Jani Tuomaalan sovellukset · © <span id="year">2026</span></p>
+    <div class="footer-links"><a href="https://www.instagram.com/gonakoodaa/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="https://janzku23.github.io/app-ads.txt">app-ads.txt</a><a href="#alku">Takaisin alkuun ↑</a></div>
   </footer>
 
   <script>
-    // --- Slideshow ---
-    const laakisImages = ["1.png", "2.png", "3.png", "4.png", "5.png"];
-    const jahtiImages  = ["jahti1.jpg", "jahti2.jpg", "jahti3.jpg", "jathi4.jpg"];
-    const hömpsyImages = ["66.png", "22.png", "11.png"];
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('.panel'));
+      const tablist = document.querySelector('[role="tablist"]');
 
-    let currentImages = laakisImages;
-    let currentIndex = 0;
-    let activeImg = 1;
-
-    const img1 = document.getElementById("img1");
-    const img2 = document.getElementById("img2");
-
-    const btnLaakis = document.getElementById("btnLaakis");
-    const btnJahti  = document.getElementById("btnJahti");
-    const btnHömpsy = document.getElementById("btnHömpsy");
-
-    function setSlideshow(type) {
-      if (type === 'laakis') {
-        currentImages = laakisImages;
-        btnLaakis.classList.add("active");
-        btnJahti.classList.remove("active");
-        btnHömpsy.classList.remove("active");
-      } else if (type === 'jahti') {
-        currentImages = jahtiImages;
-        btnLaakis.classList.remove("active");
-        btnJahti.classList.add("active");
-        btnHömpsy.classList.remove("active");
-      } else if (type === 'hömpsy') {
-        currentImages = hömpsyImages;
-        btnLaakis.classList.remove("active");
-        btnJahti.classList.remove("active");
-        btnHömpsy.classList.add("active");
+      function selectTab(tab, focus = false) {
+        tabs.forEach(item => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => {
+          panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+        });
+        if (focus) tab.focus();
       }
 
-      currentIndex = 0;
-      img1.src = currentImages[0];
-      img2.src = currentImages[0];
-    }
+      tabs.forEach((tab, index) => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', event => {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          selectTab(tabs[next], true);
+        });
+      });
 
-    function nextImage() {
-      currentIndex = (currentIndex + 1) % currentImages.length;
-      const nextSrc = currentImages[currentIndex];
-
-      if (activeImg === 1) {
-        img2.src = nextSrc;
-        img2.classList.add("visible");
-        img1.classList.remove("visible");
-        activeImg = 2;
-      } else {
-        img1.src = nextSrc;
-        img1.classList.add("visible");
-        img2.classList.remove("visible");
-        activeImg = 1;
-      }
-    }
-    setInterval(nextImage, 3000);
-
-    // --- Android beta logic ---
-    const btnJoined = document.getElementById("btnJoined");
-    const btnStore  = document.getElementById("btnStore");
-    const btnWeb    = document.getElementById("btnWeb");
-
-    function enableAndroidLinks() {
-      btnStore.classList.remove("disabled");
-      btnWeb.classList.remove("disabled");
-    }
-
-    function disableAndroidLinks() {
-      btnStore.classList.add("disabled");
-      btnWeb.classList.add("disabled");
-    }
-
-    // Persisted state
-    const joinedKey = "gona_android_joined";
-    const alreadyJoined = localStorage.getItem(joinedKey) === "true";
-    if (alreadyJoined) {
-      enableAndroidLinks();
-    } else {
-      disableAndroidLinks();
-    }
-
-    btnJoined.addEventListener("click", () => {
-      localStorage.setItem(joinedKey, "true");
-      enableAndroidLinks();
-    });
+      document.documentElement.classList.add('js');
+      selectTab(tabs[0]);
+      tablist.hidden = false;
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
   </script>
-
 </body>
 </html>
